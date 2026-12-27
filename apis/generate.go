@@ -1,9 +1,4 @@
 //go:build generate
-// +build generate
-
-/*
-Copyright 2021 Upbound Inc.
-*/
 
 // NOTE: See the below link for details on what is happening here.
 // https://github.com/golang/go/wiki/Modules#how-can-i-track-tool-dependencies-for-a-module
@@ -18,8 +13,8 @@ Copyright 2021 Upbound Inc.
 //go:generate bash -c "find ../internal/controller -type d -empty -delete"
 //go:generate rm -rf ../examples-generated
 
-// Generate documentation from Terraform docs.
-//go:generate go run github.com/crossplane/upjet/cmd/scraper -n ${TERRAFORM_PROVIDER_SOURCE} -r ../.work/${TERRAFORM_PROVIDER_SOURCE}/${TERRAFORM_DOCS_PATH} -o ../config/provider-metadata.yaml
+// Generate documentation from the docs of the Terraform provider, which are part of its Go module.
+//go:generate bash -c "go run github.com/crossplane/upjet/v2/cmd/scraper -n zitadel/zitadel -r $(go list -m -f '{{.Dir}}' github.com/zitadel/terraform-provider-zitadel/v2)/docs/resources -o ../config/provider-metadata.yaml"
 
 // Run Upjet generator
 //go:generate go run ../cmd/generator/main.go ..
