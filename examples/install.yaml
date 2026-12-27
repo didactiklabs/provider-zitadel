@@ -3,4 +3,31 @@ kind: Provider
 metadata:
   name: provider-zitadel
 spec:
-  package: didactiklabs/provider-zitadel:v0.1.0
+  package: xpkg.upbound.io/banhcanh/provider-zitadel:v0.13.0
+  runtimeConfigRef:
+    name: provider-zitadel
+---
+# Optional: lets Kubernetes restart a provider that hangs.
+apiVersion: pkg.crossplane.io/v1beta1
+kind: DeploymentRuntimeConfig
+metadata:
+  name: provider-zitadel
+spec:
+  deploymentTemplate:
+    spec:
+      selector: {}
+      template:
+        spec:
+          containers:
+            - name: package-runtime
+              ports:
+                - name: health
+                  containerPort: 8081
+              livenessProbe:
+                httpGet:
+                  path: /healthz
+                  port: health
+              readinessProbe:
+                httpGet:
+                  path: /readyz
+                  port: health

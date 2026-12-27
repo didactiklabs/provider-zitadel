@@ -1,0 +1,12 @@
+# For the namespaced resources, e.g. application.zitadel.m.didactiklabs.io.
+apiVersion: zitadel.m.didactiklabs.io/v1beta1
+kind: ClusterProviderConfig
+metadata:
+  name: default
+spec:
+  credentials:
+    source: Secret
+    secretRef:
+      name: zitadel-creds
+      namespace: crossplane-system
+      key: credentials
