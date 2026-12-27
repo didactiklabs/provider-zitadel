@@ -2,3 +2,12 @@ apiVersion: meta.pkg.crossplane.io/v1
 kind: Provider
 metadata:
   name: provider-zitadel
+  annotations:
+    meta.crossplane.io/source: github.com/didactiklabs/provider-zitadel
+    meta.crossplane.io/license: Apache-2.0
+    meta.crossplane.io/description: Manages the resources of a Zitadel instance.
+# The provider supports the SafeStart capability, but does not declare it on
+# purpose: Crossplane then leaves it to the ManagedResourceActivationPolicies
+# which CRDs exist, and a cluster without a matching policy has none. Add
+#   spec: {capabilities: [SafeStart]}
+# only together with such a policy.
